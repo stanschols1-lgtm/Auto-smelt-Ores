@@ -1,24 +1,20 @@
-package com.example;
+package com.example.mod;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Map;
 
 public class ExampleMod implements ModInitializer {
-    public static final String MOD_ID = "example_mod";
+    public static final String MOD_ID = "autosmelt";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     // Ore → Smelted result
@@ -33,7 +29,7 @@ public class ExampleMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Auto-Smelt mod loaded!");
+        LOGGER.info("AutoSmelt loaded!");
 
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
             if (world.isClient) return;
@@ -52,7 +48,7 @@ public class ExampleMod implements ModInitializer {
                 ItemStack drop = smelted.copy();
                 Block.dropStack(world, pos, drop);
 
-                // Optional: small XP reward like a furnace
+                // Small XP reward like a furnace
                 serverPlayer.addExperience(1);
             }
         });

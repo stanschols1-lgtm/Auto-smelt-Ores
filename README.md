@@ -1,6 +1,16 @@
-# Example Mod for Minecraft 1.21.1 (Fabric)
+# AutoSmelt
 
-A minimal, build-ready Fabric mod project for **Minecraft Java Edition 1.21.1**.
+A simple Fabric mod for **Minecraft 1.21.1** that automatically smelts certain ores when you mine them.
+
+## Features
+
+When you mine these ores, you get the smelted version directly:
+
+- Iron Ore / Deepslate Iron Ore → Iron Ingot
+- Gold Ore / Deepslate Gold Ore → Gold Ingot
+- Copper Ore / Deepslate Copper Ore → Copper Ingot
+
+Also gives a tiny bit of XP (like using a furnace).
 
 ## Versions
 
@@ -8,8 +18,6 @@ A minimal, build-ready Fabric mod project for **Minecraft Java Edition 1.21.1**.
 - Yarn mappings: `1.21.1+build.1`
 - Fabric Loader: `0.19.2`
 - Fabric API: `0.116.13+1.21.1`
-- Gradle: `8.7`
-- Loom: `1.6.12`
 - Java: `21`
 
 ## Building
@@ -18,26 +26,21 @@ A minimal, build-ready Fabric mod project for **Minecraft Java Edition 1.21.1**.
 ./gradlew build
 ```
 
-The mod JAR will be at `build/libs/example_mod-1.0.0.jar`.
+The mod JAR will be at `build/libs/autosmelt-1.0.0.jar`.
 
-> **Note:** If `gradle/wrapper/gradle-wrapper.jar` is missing, run the following once (requires a local Gradle installation) or download the official Gradle 8.7 distribution and copy the wrapper jar:
+> **Note:** If you get `Could not find or load main class org.gradle.wrapper.GradleWrapperMain`, download the wrapper jar:
 > ```bash
-> gradle wrapper --gradle-version 8.7
+> mkdir -p gradle/wrapper
+> curl -L -o gradle/wrapper/gradle-wrapper.jar https://github.com/gradle/gradle/raw/v8.10.2/gradle/wrapper/gradle-wrapper.jar
+> chmod +x gradlew
 > ```
 
-## Requirements
+## Installation
 
-- JDK 21
-- Internet access on first build (to download Minecraft + dependencies)
+1. Install Fabric Loader for Minecraft 1.21.1
+2. Put the built JAR into your `mods` folder
+3. Make sure you also have Fabric API installed
 
-## Project Structure
+## License
 
-```
-src/main/java/com/example/mod/ExampleMod.java
-src/main/resources/fabric.mod.json
-build.gradle
-gradle.properties
-settings.gradle
-```
-
-Feel free to rename the mod ID, name, and package as needed.
+MIT

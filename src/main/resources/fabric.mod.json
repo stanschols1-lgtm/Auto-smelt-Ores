@@ -3,8 +3,8 @@
   "id": "${mod_id}",
   "version": "${version}",
   "name": "${mod_name}",
-  "description": "A simple example mod for Minecraft 1.21.1.",
-  "authors": ["Your Name"],
+  "description": "Automatically smelts iron, gold and copper ores when mined.",
+  "authors": ["stanschols1-lgtm"],
   "contact": {
     "homepage": "https://github.com/stanschols1-lgtm/fabric-example-mod-1.21.1",
     "sources": "https://github.com/stanschols1-lgtm/fabric-example-mod-1.21.1"
