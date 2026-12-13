@@ -20,6 +20,11 @@ A minimal, build-ready Fabric mod project for **Minecraft Java Edition 1.21.1**.
 
 The mod JAR will be at `build/libs/example_mod-1.0.0.jar`.
 
+> **Note:** If `gradle/wrapper/gradle-wrapper.jar` is missing, run the following once (requires a local Gradle installation) or download the official Gradle 8.7 distribution and copy the wrapper jar:
+> ```bash
+> gradle wrapper --gradle-version 8.7
+> ```
+
 ## Requirements
 
 - JDK 21
