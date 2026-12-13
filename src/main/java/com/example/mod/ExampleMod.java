@@ -4,10 +4,14 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.math.Box;
 import org.slf4j.Logger;
@@ -64,6 +68,17 @@ public class ExampleMod implements ModInitializer {
 
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
             if (world.isClient) return;
+
+            // Skip auto-smelt if the player is using Silk Touch
+            ItemStack tool = player.getMainHandStack();
+            var silkTouch = world.getRegistryManager()
+                    .get(RegistryKeys.ENCHANTMENT)
+                    .getEntry(Enchantments.SILK_TOUCH)
+                    .orElse(null);
+
+            if (silkTouch != null && EnchantmentHelper.getLevel(silkTouch, tool) > 0) {
+                return; // Let normal Silk Touch behavior happen
+            }
 
             Block block = state.getBlock();
             ItemStack smelted = SMELT_MAP.get(block);
