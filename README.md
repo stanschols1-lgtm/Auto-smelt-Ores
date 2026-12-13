@@ -1,16 +1,21 @@
 # AutoSmelt
 
-A simple Fabric mod for **Minecraft 1.21.1** that automatically smelts certain ores when you mine them.
+A simple Fabric mod for **Minecraft 1.21.1** that automatically smelts ores when you mine them.
 
 ## Features
 
-When you mine these ores, you get the smelted version directly:
+When you mine these blocks, you get the smelted version directly:
 
-- Iron Ore / Deepslate Iron Ore → Iron Ingot
-- Gold Ore / Deepslate Gold Ore → Gold Ingot
-- Copper Ore / Deepslate Copper Ore → Copper Ingot
+| Mined Block              | Result              |
+|--------------------------|---------------------|
+| Iron Ore / Deepslate     | Iron Ingot          |
+| Gold Ore / Deepslate     | Gold Ingot          |
+| Copper Ore / Deepslate   | Copper Ingot        |
+| Nether Gold Ore          | Gold Ingot          |
+| **Ancient Debris**       | **Netherite Scrap** |
+| Raw Iron / Gold / Copper Block | 9 Ingots     |
 
-Also gives a tiny bit of XP (like using a furnace).
+Also gives a small amount of XP (more for Ancient Debris).
 
 ## Versions
 
@@ -27,13 +32,6 @@ Also gives a tiny bit of XP (like using a furnace).
 ```
 
 The mod JAR will be at `build/libs/autosmelt-1.0.0.jar`.
-
-> **Note:** If you get `Could not find or load main class org.gradle.wrapper.GradleWrapperMain`, download the wrapper jar:
-> ```bash
-> mkdir -p gradle/wrapper
-> curl -L -o gradle/wrapper/gradle-wrapper.jar https://github.com/gradle/gradle/raw/v8.10.2/gradle/wrapper/gradle-wrapper.jar
-> chmod +x gradlew
-> ```
 
 ## Installation
 

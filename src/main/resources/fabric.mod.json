@@ -3,7 +3,7 @@
   "id": "${mod_id}",
   "version": "${version}",
   "name": "${mod_name}",
-  "description": "Automatically smelts iron, gold and copper ores when mined.",
+  "description": "Automatically smelts all major ores (including Ancient Debris) when mined.",
   "authors": ["stanschols1-lgtm"],
   "contact": {
     "homepage": "https://github.com/stanschols1-lgtm/fabric-example-mod-1.21.1",
